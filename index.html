@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>大学生小助手</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <h1>🎓 大学生小助手</h1>
+
+  <div class="nav">
+    <button onclick="show('gpa')">GPA计算器</button>
+    <button onclick="show('timer')">番茄钟</button>
+    <button onclick="show('todo')">学习备忘录</button>
+  </div>
+
+  <!-- GPA -->
+  <div id="gpa" class="panel">
+    <h2>📘 GPA 计算器</h2>
+    <input id="score" placeholder="成绩 (0-100)" />
+    <input id="credit" placeholder="学分" />
+    <button onclick="calcGPA()">计算</button>
+    <p id="gpaResult"></p >
+  </div>
+
+  <!-- Timer -->
+  <div id="timer" class="panel">
+    <h2>⏰ 番茄钟</h2>
+    <p id="time">25:00</p >
+    <button onclick="startTimer()">开始</button>
+  </div>
+
+  <!-- Todo -->
+  <div id="todo" class="panel">
+    <h2>📝 学习备忘录</h2>
+    <input id="todoInput" placeholder="输入待办事项" />
+    <button onclick="addTodo()">添加</button>
+    <ul id="todoList"></ul>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
