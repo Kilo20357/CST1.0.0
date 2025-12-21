@@ -1,44 +1,178 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <title>大学生小助手</title>
-  <link rel="stylesheet" href="style.css" />
+<meta charset="UTF-8">
+<title>大数据252班 · 冬至快乐</title>
+
+<style>
+    body {
+        margin: 0;
+        background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364);
+        font-family: "Microsoft YaHei", sans-serif;
+        color: #fff;
+        text-align: center;
+        overflow: hidden;
+    }
+
+    h1 {
+        margin-top: 35px;
+        font-size: 36px;
+        letter-spacing: 3px;
+    }
+
+    #container {
+        margin: 30px auto;
+        width: 90%;
+        max-width: 650px;
+        height: 65vh;
+        overflow-y: auto;
+        padding-bottom: 40px;
+    }
+
+    .message {
+        background: rgba(255, 255, 255, 0.18);
+        padding: 14px 24px;
+        border-radius: 22px;
+        margin: 14px auto;
+        max-width: 90%;
+        opacity: 0;
+        font-size: 18px;
+        animation: fadeIn 1.2s forwards;
+    }
+
+    .big {
+        font-size: 26px;
+        background: rgba(255, 255, 255, 0.35);
+        letter-spacing: 2px;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(25px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    footer {
+        font-size: 14px;
+        opacity: 0.75;
+        margin-bottom: 10px;
+    }
+
+    /* 雪花 */
+    .snowflake {
+        position: fixed;
+        top: -10px;
+        color: white;
+        user-select: none;
+        pointer-events: none;
+        animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(110vh);
+        }
+    }
+</style>
 </head>
+
 <body>
 
-  <h1>🎓 大学生小助手</h1>
+<h1>❄️ 大数据252班 · 冬至快乐 ❄️</h1>
 
-  <div class="nav">
-    <button onclick="show('gpa')">GPA计算器</button>
-    <button onclick="show('timer')">番茄钟</button>
-    <button onclick="show('todo')">学习备忘录</button>
-  </div>
+<div id="container"></div>
 
-  <!-- GPA -->
-  <div id="gpa" class="panel">
-    <h2>📘 GPA 计算器</h2>
-    <input id="score" placeholder="成绩 (0-100)" />
-    <input id="credit" placeholder="学分" />
-    <button onclick="calcGPA()">计算</button>
-    <p id="gpaResult"></p >
-  </div>
+<footer>这个冬天，我们在同一个班级</footer>
 
-  <!-- Timer -->
-  <div id="timer" class="panel">
-    <h2>⏰ 番茄钟</h2>
-    <p id="time">25:00</p >
-    <button onclick="startTimer()">开始</button>
-  </div>
+<script>
+/* ====== 飘雪效果 ====== */
+function createSnowflake() {
+    const snowflake = document.createElement("div");
+    snowflake.className = "snowflake";
+    snowflake.innerText = "❄";
+    snowflake.style.left = Math.random() * window.innerWidth + "px";
+    snowflake.style.opacity = Math.random();
+    snowflake.style.fontSize = Math.random() * 10 + 10 + "px";
+    snowflake.style.animationDuration = Math.random() * 5 + 5 + "s";
+    document.body.appendChild(snowflake);
 
-  <!-- Todo -->
-  <div id="todo" class="panel">
-    <h2>📝 学习备忘录</h2>
-    <input id="todoInput" placeholder="输入待办事项" />
-    <button onclick="addTodo()">添加</button>
-    <ul id="todoList"></ul>
-  </div>
+    setTimeout(() => {
+        snowflake.remove();
+    }, 10000);
+}
+setInterval(createSnowflake, 180);
 
-  <script src="main.js"></script>
+/* ====== 班级祝福内容 ====== */
+const messages = [
+    "冬至到了，天气真的冷了",
+    "不知不觉，我们已经一起上了这么多课",
+    "写过代码，赶过PPT",
+    "熬过实验，也吐槽过作业",
+    "有过崩溃，也有过小小的成就感",
+    "在大数据252班的日子",
+    "也许不总是轻松",
+    "但一直都很真实",
+    "有人努力，有人坚持",
+    "也有人默默进步",
+    "不管成绩怎样",
+    "我们都在同一条路上",
+    "一起往前走",
+    "冬至，是个适合停下来暖一暖的日子"
+];
+
+/* ====== 最终班级祝福 ====== */
+const finalMessages = [
+    "愿这个冬天",
+    "少一点寒冷",
+    "多一点温暖",
+    "少一点焦虑",
+    "多一点顺利",
+    "大数据252班",
+    "愿我们都平安、健康",
+    "愿未来的路越走越稳",
+    "冬至快乐 ✨"
+];
+
+let index = 0;
+const container = document.getElementById("container");
+
+function showMessage() {
+    if (index < messages.length) {
+        const div = document.createElement("div");
+        div.className = "message";
+        div.innerText = messages[index];
+        container.appendChild(div);
+        container.scrollTop = container.scrollHeight;
+        index++;
+    } else {
+        clearInterval(timer);
+        startFinal();
+    }
+}
+
+function startFinal() {
+    let i = 0;
+    const finalTimer = setInterval(() => {
+        if (i < finalMessages.length) {
+            const div = document.createElement("div");
+            div.className = "message big";
+            div.innerText = finalMessages[i];
+            container.appendChild(div);
+            container.scrollTop = container.scrollHeight;
+            i++;
+        } else {
+            clearInterval(finalTimer);
+        }
+    }, 900);
+}
+
+const timer = setInterval(showMessage, 1400);
+</script>
+
 </body>
 </html>
